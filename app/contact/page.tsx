@@ -48,6 +48,7 @@ const teamContacts = [
     avatarColor: "from-emerald-500 to-teal-600",
     horizontal: false,
     photo: "/team/Rudresh.jpeg",
+    imagePosition: "object-top",
   },
   {
     name: "Selvamathan S",
@@ -71,11 +72,13 @@ function ContactAvatar({
   initials,
   avatarColor,
   photo,
+  imagePosition = "object-center",
   size = "md",
 }: {
   initials: string;
   avatarColor: string;
   photo?: string;
+  imagePosition?: string;
   size?: "md" | "lg";
 }) {
   const sizeClass = size === "lg" ? "w-24 h-24 text-2xl" : "w-20 h-20 text-xl";
@@ -88,7 +91,7 @@ function ContactAvatar({
         <img
           src={photo}
           alt={initials}
-          className="w-full h-full object-cover"
+          className={`w-full h-full object-cover ${imagePosition}`}
           onError={(e) => {
             e.currentTarget.style.display = "none";
             const parent = e.currentTarget.parentElement;
@@ -260,6 +263,8 @@ export default function ContactPage() {
                 <ContactAvatar
                   initials={horizontalContact.initials}
                   avatarColor={horizontalContact.avatarColor}
+                  photo={horizontalContact.photo}
+                  imagePosition={horizontalContact.imagePosition}
                   size="lg"
                 />
                 <div className="text-center sm:text-left">
@@ -315,6 +320,8 @@ export default function ContactPage() {
                     <ContactAvatar
                       initials={contact.initials}
                       avatarColor={contact.avatarColor}
+                      photo={contact.photo}
+                      imagePosition={contact.imagePosition}
                       size="md"
                     />
                     <div>

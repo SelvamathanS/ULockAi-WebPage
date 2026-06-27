@@ -43,6 +43,7 @@ const team = [
     initials: "RM",
     avatarColor: "from-emerald-500 to-teal-600",
     photo: "/team/Rudresh.jpeg",
+    imagePosition: "object-top",
   },
   {
     name: "Selvamathan S",
@@ -138,7 +139,7 @@ export default function TeamPage() {
                   <img
                     src={member.photo}
                     alt={member.name}
-                    className="w-full h-full object-cover"
+                    className={`w-full h-full object-cover ${member.imagePosition || "object-center"}`}
                     onError={(e) => {
                       // Fallback to initials div if photo not found
                       const target = e.currentTarget;
