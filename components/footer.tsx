@@ -25,6 +25,7 @@ const footerLinks = {
 };
 
 export default function Footer() {
+  const pathname = usePathname();
   const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const ref = useRef<HTMLElement>(null);
