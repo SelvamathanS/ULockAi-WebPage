@@ -6,7 +6,7 @@ import { useTheme } from "next-themes";
 import { useEffect, useState, useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { ExternalLink, Link2, AtSign } from "lucide-react";
-import { usePathname } from "next/navigation";
+
 
 const footerLinks = {
   Services: [
@@ -25,7 +25,7 @@ const footerLinks = {
 };
 
 export default function Footer() {
-  const pathname = usePathname();
+
   const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const ref = useRef<HTMLElement>(null);
@@ -47,11 +47,11 @@ export default function Footer() {
       {/* Grid lines */}
       <motion.div
         initial={{ opacity: 0 }}
-        animate={isInView ? { 
+        animate={isInView ? {
           opacity: 0.4,
-          backgroundPosition: ["0px 0px", "60px 60px"] 
+          backgroundPosition: ["0px 0px", "60px 60px"]
         } : {}}
-        transition={{ 
+        transition={{
           opacity: { duration: 1, delay: 0.3 },
           backgroundPosition: { repeat: Infinity, duration: 4, ease: "linear" }
         }}
@@ -153,31 +153,11 @@ export default function Footer() {
             animate={{ opacity: [0.3, 0.7, 0.3] }}
             transition={{ duration: 3, repeat: Infinity }}
           />
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-1.5">
             <p>© {new Date().getFullYear()} ULockAI. All rights reserved. Your AI&apos;s First Line of Defense.</p>
-            {pathname === "/about" && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 0.8, duration: 0.6 }}
-                className="text-[10px] sm:text-xs font-medium px-3 py-1.5 rounded-full relative overflow-hidden flex items-center justify-center text-white w-fit"
-                style={{
-                  background: "linear-gradient(90deg, #2563EB, #60a5fa, #5B5BD6)",
-                  boxShadow: "0 0 10px rgba(37,99,235,0.6), 0 0 20px rgba(37,99,235,0.3)",
-                  backgroundSize: "200% auto",
-                }}
-                whileHover={{ scale: 1.05 }}
-              >
-                <motion.div
-                  animate={{ backgroundPosition: ["0% center", "200% center"] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-                  className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
-                />
-                <span className="relative z-10">Designed by Design Team (Selvamathan & Rudresh)</span>
-              </motion.div>
-            )}
+            <p className="text-[11px] text-muted-foreground/70">Design and Developed by Selvamathan & Rudresh</p>
           </div>
-          
+
           <div className="flex gap-4 relative z-10">
             <Link href="/privacy" className="hover:text-foreground transition-colors hover:underline">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-foreground transition-colors hover:underline">Terms of Service</Link>

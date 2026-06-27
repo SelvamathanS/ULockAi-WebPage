@@ -47,32 +47,32 @@ export function SimplexBg() {
       // Mouse tracking interpolation
       mouseOffset += ((mouseRef.current.x / width) - mouseOffset) * 0.05;
       
-      let xCount = 40;
-      let yCount = 60;
-      let iXCount = 1 / (xCount - 1);
-      let iYCount = 1 / (yCount - 1);
+      const xCount = 40;
+      const yCount = 60;
+      const iXCount = 1 / (xCount - 1);
+      const iYCount = 1 / (yCount - 1);
       
       timeRaw += 1;
-      let time = timeRaw * 0.005 + mouseOffset * 2; // adjust speed and mouse influence
-      let timeStep = 0.01;
+      const time = timeRaw * 0.005 + mouseOffset * 2; // adjust speed and mouse influence
+      const timeStep = 0.01;
       
-      let width_half = width / 2;
-      let height_half = height / 2;
+      const width_half = width / 2;
+      const height_half = height / 2;
       
       ctx.clearRect(0, 0, width, height);
       
-      let isDark = resolvedTheme === "dark";
+      const isDark = resolvedTheme === "dark";
       
-      let grad = ctx.createLinearGradient(-width, 0, width, height);
-      let t = time % 1;
-      let tSide = floor(time % 2) === 0;
+      const grad = ctx.createLinearGradient(-width, 0, width, height);
+      const t = time % 1;
+      const tSide = floor(time % 2) === 0;
       
       // Adapted hues for ULockAI theme
-      let hueA = tSide ? (isDark ? 240 : 220) : (isDark ? 280 : 210);
-      let hueB = !tSide ? (isDark ? 240 : 220) : (isDark ? 280 : 210);
+      const hueA = tSide ? (isDark ? 240 : 220) : (isDark ? 280 : 210);
+      const hueB = !tSide ? (isDark ? 240 : 220) : (isDark ? 280 : 210);
       
-      let colorA = hsl(hueA, 80, isDark ? 20 : 95);
-      let colorB = hsl(hueB, 80, isDark ? 20 : 95);
+      const colorA = hsl(hueA, 80, isDark ? 20 : 95);
+      const colorB = hsl(hueB, 80, isDark ? 20 : 95);
       
       grad.addColorStop(map(t, 0, 1, THIRD, ZERO), colorA);
       grad.addColorStop(map(t, 0, 1, TWO_THIRDS, THIRD), colorB);
@@ -90,15 +90,15 @@ export function SimplexBg() {
       
       let waveTime = time;
       for(let j = 0; j < yCount; j++) {
-        let tj = j * iYCount;
-        let c = cos(tj * TAU + waveTime) * 0.1;
+        const tj = j * iYCount;
+        const c = cos(tj * TAU + waveTime) * 0.1;
         for(let i = 0; i < xCount; i++) {
-          let t = i * iXCount;
+          const t = i * iXCount;
           // Add a subtle y-offset from mouse
-          let mouseInfluenceY = ((mouseRef.current.y / height) - 0.5) * 50;
-          let n = noise3D(t, waveTime, c);
-          let y = n * height_half + mouseInfluenceY;
-          let x = t * (width + 100) - width_half - 50;
+          const mouseInfluenceY = ((mouseRef.current.y / height) - 0.5) * 50;
+          const n = noise3D(t, waveTime, c);
+          const y = n * height_half + mouseInfluenceY;
+          const x = t * (width + 100) - width_half - 50;
           if (i === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }

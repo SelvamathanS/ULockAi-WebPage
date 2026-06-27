@@ -156,11 +156,10 @@ export default function Navbar() {
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className={`fixed top-0 left-0 w-full z-[100] transition-all duration-500 ${
-          scrolled
+        className={`fixed top-0 left-0 w-full z-[100] transition-all duration-500 ${scrolled
             ? "bg-background/90 backdrop-blur-xl border-b border-border/50 shadow-lg"
             : "bg-transparent"
-        }`}
+          }`}
       >
         <div className="container mx-auto px-6 h-24 flex items-center justify-between">
           {/* Logo */}
