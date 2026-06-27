@@ -66,10 +66,11 @@ export function FloatingCard({
       whileHover={lift ? { scale: 1.03, y: -8 } : {}}
       transition={{ type: "spring", stiffness: 260, damping: 20 }}
       className={cn(
-        "relative overflow-hidden rounded-2xl",
-        "glass-card",
-        "border border-white/5 hover:border-primary/20",
-        "transition-[border-color,box-shadow] duration-300",
+        "relative overflow-hidden rounded-3xl",
+        "bg-background/95 backdrop-blur-md",
+        "border border-border/60 hover:border-border",
+        "shadow-sm hover:shadow-[0_20px_40px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_20px_40px_rgba(0,0,0,0.6)]",
+        "transition-all duration-500",
         className
       )}
     >

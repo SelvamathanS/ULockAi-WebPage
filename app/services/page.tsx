@@ -113,25 +113,25 @@ function CategorySection({ cat, catIdx }: { cat: typeof serviceCategories[0]; ca
         <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
       )}
       <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-20 items-center">
           {/* Category Header */}
           <motion.div
             initial={{ opacity: 0, x: isOdd ? 50 : -50 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7 }}
-            className={`lg:col-span-2 ${isOdd ? "lg:order-2" : ""}`}
+            className={`lg:col-span-2 flex flex-col items-start ${isOdd ? "lg:order-2" : ""}`}
           >
-            <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-widest text-primary border border-primary/30 bg-primary/5 mb-4">
+            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest text-primary border border-primary/30 bg-primary/5 mb-8">
               {cat.badge}
             </span>
-            <div className={`inline-flex p-4 rounded-2xl bg-gradient-to-br ${cat.color} text-white mb-6 shadow-lg`}>
+            <div className={`inline-flex p-4 rounded-2xl bg-gradient-to-br ${cat.color} text-white mb-6 shadow-xl`}>
               {cat.icon}
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">{cat.category}</h2>
-            <p className="text-muted-foreground leading-relaxed mb-6">{cat.description}</p>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-5">{cat.category}</h2>
+            <p className="text-muted-foreground leading-relaxed mb-8">{cat.description}</p>
             <a
               href="/contact"
-              className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:gap-3 transition-all"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:gap-3 transition-all"
             >
               Get a Quote <ArrowRight className="w-4 h-4" />
             </a>
@@ -165,12 +165,19 @@ export default function ServicesPage() {
   return (
     <>
       {/* Hero */}
-      <section ref={heroRef} className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
+      <section ref={heroRef} className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
         <motion.div style={{ y: heroY }} className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/3 left-1/4 w-[400px] h-[400px] bg-primary/10 rounded-full blur-[120px]" />
-          <div className="absolute bottom-0 right-1/3 w-[300px] h-[300px] bg-accent/10 rounded-full blur-[100px]" />
-          <div
-            className="absolute inset-0 opacity-[0.04]"
+          {/* Aurora Orbs matching home page */}
+          <div className="aurora-orb-1 absolute top-[-10%] left-[10%] w-[500px] h-[500px] rounded-full"
+            style={{ background: "radial-gradient(ellipse, rgba(37,99,235,0.15) 0%, rgba(37,99,235,0.05) 45%, transparent 70%)" }} />
+          <div className="aurora-orb-2 absolute bottom-[10%] right-[10%] w-[400px] h-[400px] rounded-full"
+            style={{ background: "radial-gradient(ellipse, rgba(91,91,214,0.15) 0%, rgba(91,91,214,0.05) 45%, transparent 70%)" }} />
+          
+          {/* Animated Grid lines */}
+          <motion.div
+            className="absolute inset-0 opacity-[0.05]"
+            animate={{ backgroundPosition: ["0px 0px", "50px 50px"] }}
+            transition={{ repeat: Infinity, duration: 4, ease: "linear" }}
             style={{
               backgroundImage: `linear-gradient(rgba(37,99,235,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,0.8) 1px, transparent 1px)`,
               backgroundSize: "50px 50px",
@@ -178,12 +185,12 @@ export default function ServicesPage() {
           />
         </motion.div>
 
-        <motion.div style={{ opacity: heroOpacity }} className="container mx-auto px-6 relative z-10 text-center pt-20">
+        <motion.div style={{ opacity: heroOpacity }} className="container mx-auto px-6 relative z-10 text-center pt-24">
           <motion.span
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-widest text-primary border border-primary/30 bg-primary/5 mb-6"
+            className="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest text-primary border border-primary/30 bg-primary/5 mb-8"
           >
             All Services
           </motion.span>
@@ -191,7 +198,7 @@ export default function ServicesPage() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter mb-6 leading-tight"
+            className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter mb-8 leading-tight"
           >
             Everything You Need to<br />
             <span className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">

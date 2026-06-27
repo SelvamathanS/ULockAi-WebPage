@@ -49,19 +49,19 @@
    LIGHT THEME TOKENS
    ================================================ */
 :root {
-  --background:            #ffffff;
-  --foreground:            #000000;
-  --primary:               #1d4ed8; /* Slightly darker blue for higher contrast */
+  --background:            #f8f9fc;
+  --foreground:            #0a0a0f;
+  --primary:               #1d4ed8;
   --primary-foreground:    #ffffff;
-  --accent:                #4f46e5; /* Darker indigo for higher contrast */
+  --accent:                #4f46e5;
   --accent-foreground:     #ffffff;
-  --secondary:             #f4f4f6;
-  --secondary-foreground:  #000000;
-  --muted:                 #f4f4f6;
-  --muted-foreground:      #2e2e30; /* Darker gray for high contrast readability (WCAG AA compliant) */
+  --secondary:             #eef0f8;
+  --secondary-foreground:  #0a0a0f;
+  --muted:                 #eef0f8;
+  --muted-foreground:      #3d3d4f;
   --destructive:           #dc2626;
-  --border:                #9ca3af; /* Darker gray border for better visibility */
-  --input:                 #9ca3af;
+  --border:                #c7cce0;
+  --input:                 #c7cce0;
   --ring:                  #1d4ed8;
   --radius:                0.5rem;
 }
@@ -72,18 +72,18 @@
 .dark {
   --background:            #050508;
   --foreground:            #f5f5f7;
-  --primary:               #2563EB;
+  --primary:               #3b82f6;
   --primary-foreground:    #ffffff;
-  --accent:                #5B5BD6;
+  --accent:                #818cf8;
   --accent-foreground:     #ffffff;
-  --secondary:             #1c1c1e;
+  --secondary:             #0f1117;
   --secondary-foreground:  #f5f5f7;
-  --muted:                 #1c1c1e;
-  --muted-foreground:      #8e8e93;
+  --muted:                 #0f1117;
+  --muted-foreground:      #8e8e9a;
   --destructive:           #7f1d1d;
   --border:                rgba(255, 255, 255, 0.08);
   --input:                 rgba(255, 255, 255, 0.10);
-  --ring:                  #2563EB;
+  --ring:                  #3b82f6;
 }
 
 /* ================================================
@@ -97,6 +97,7 @@
 
   html {
     font-family: var(--font-sans);
+    font-size: 17px;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -145,12 +146,7 @@
     background: rgba(37, 99, 235, 0.6);
   }
 
-  /* Hide native cursor on desktop — custom cursor handles it */
-  @media (min-width: 768px) {
-    *, *::before, *::after {
-      cursor: none !important;
-    }
-  }
+
 }
 
 /* ================================================
@@ -194,7 +190,7 @@
 
 /* Gradient text */
 .text-gradient {
-  background: linear-gradient(135deg, #2563EB 0%, #5B5BD6 100%);
+  background: linear-gradient(135deg, #3b82f6 0%, #818cf8 50%, #6366f1 100%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -323,11 +319,63 @@
   50%       { opacity: 0; }
 }
 
+/* Aurora orb animations — GPU-friendly (transform + opacity only) */
+@keyframes auroraOrb1 {
+  0%   { transform: translate(0%, 0%) scale(1);       opacity: 0.55; }
+  33%  { transform: translate(6%, -8%) scale(1.12);   opacity: 0.70; }
+  66%  { transform: translate(-4%, 6%) scale(0.95);   opacity: 0.50; }
+  100% { transform: translate(0%, 0%) scale(1);       opacity: 0.55; }
+}
+@keyframes auroraOrb2 {
+  0%   { transform: translate(0%, 0%) scale(1);       opacity: 0.45; }
+  33%  { transform: translate(-8%, 5%) scale(1.08);   opacity: 0.60; }
+  66%  { transform: translate(5%, -7%) scale(1.15);   opacity: 0.40; }
+  100% { transform: translate(0%, 0%) scale(1);       opacity: 0.45; }
+}
+@keyframes auroraOrb3 {
+  0%   { transform: translate(0%, 0%) scale(1);       opacity: 0.35; }
+  50%  { transform: translate(10%, 4%) scale(1.18);   opacity: 0.55; }
+  100% { transform: translate(0%, 0%) scale(1);       opacity: 0.35; }
+}
+@keyframes auroraShimmer {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Aurora orb utility classes */
+.aurora-orb-1 {
+  animation: auroraOrb1 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.aurora-orb-2 {
+  animation: auroraOrb2 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.aurora-orb-3 {
+  animation: auroraOrb3 22s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.aurora-orb-4 {
+  animation: auroraOrb1 28s ease-in-out infinite reverse;
+  will-change: transform, opacity;
+}
+
 .animate-float       { animation: float 4s ease-in-out infinite; }
 .animate-glow-pulse  { animation: glowPulse 3s ease-in-out infinite; }
 .animate-shimmer     { animation: shimmer 2s linear infinite; }
 .animate-marquee     { animation: marquee 25s linear infinite; }
 .animate-blink       { animation: blink 1s step-end infinite; }
+
+/* ================================================
+   SMOOTH THEME TRANSITION
+   ================================================ */
+/* Only animate color-related properties — do NOT include transform/filter which fights Framer Motion */
+body, body * {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+  transition-duration: 300ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
 
 /* ================================================
    ACCESSIBILITY — Reduced Motion
@@ -337,7 +385,11 @@
   .animate-glow-pulse,
   .animate-shimmer,
   .animate-marquee,
-  .mesh-gradient::before {
+  .mesh-gradient::before,
+  .aurora-orb-1,
+  .aurora-orb-2,
+  .aurora-orb-3,
+  .aurora-orb-4 {
     animation: none !important;
   }
   * {

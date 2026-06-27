@@ -29,6 +29,10 @@ const teamContacts = [
     github: "https://github.com/SaravanavelE",
     linkedin: "https://www.linkedin.com/in/saravanavel-e",
     color: "from-blue-600/10 to-indigo-600/10",
+    initials: "SE",
+    avatarColor: "from-blue-500 to-indigo-600",
+    horizontal: true,
+    photo: "/team/saravanavel.jpg",
   },
   {
     name: "Rudresh MR",
@@ -40,6 +44,10 @@ const teamContacts = [
     github: "https://github.com/ulockai",
     linkedin: "https://www.linkedin.com/company/113373918/",
     color: "from-emerald-600/10 to-teal-600/10",
+    initials: "RM",
+    avatarColor: "from-emerald-500 to-teal-600",
+    horizontal: false,
+    photo: "/team/rudresh.jpg",
   },
   {
     name: "Selvamathan S",
@@ -51,8 +59,138 @@ const teamContacts = [
     github: "https://github.com/SelvamathanS",
     linkedin: "https://www.linkedin.com/in/selvamathans",
     color: "from-purple-600/10 to-accent/10",
+    initials: "SS",
+    avatarColor: "from-purple-500 to-indigo-600",
+    horizontal: false,
+    photo: "/team/selvamathan.jpg",
   },
 ];
+
+// Reusable avatar component
+function ContactAvatar({
+  initials,
+  avatarColor,
+  photo,
+  size = "md",
+}: {
+  initials: string;
+  avatarColor: string;
+  photo?: string;
+  size?: "md" | "lg";
+}) {
+  const sizeClass = size === "lg" ? "w-24 h-24 text-2xl" : "w-20 h-20 text-xl";
+  return (
+    <div
+      className={`relative ${sizeClass} rounded-full overflow-hidden border-2 border-white/10 shadow-lg flex-shrink-0 bg-secondary`}
+    >
+      {photo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={photo}
+          alt={initials}
+          className="w-full h-full object-cover"
+          onError={(e) => {
+            e.currentTarget.style.display = "none";
+            const parent = e.currentTarget.parentElement;
+            if (parent && !parent.querySelector(".initials-fb")) {
+              const fb = document.createElement("div");
+              fb.className = `initials-fb w-full h-full bg-gradient-to-br ${avatarColor} flex items-center justify-center`;
+              fb.innerHTML = `<span class="text-white font-bold tracking-wide select-none">${initials}</span>`;
+              parent.appendChild(fb);
+            }
+          }}
+        />
+      ) : (
+        <div className={`w-full h-full bg-gradient-to-br ${avatarColor} flex items-center justify-center`}>
+          <span className="text-white font-bold tracking-wide select-none">{initials}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Contact info rows (email, phone, socials) — reusable
+function ContactInfoRows({
+  contact,
+  copiedValue,
+  handleCopy,
+  index,
+}: {
+  contact: (typeof teamContacts)[number];
+  copiedValue: string | null;
+  handleCopy: (text: string, id: string) => void;
+  index: number;
+}) {
+  return (
+    <div className="space-y-3 pt-4 border-t border-border/20 w-full">
+      {/* Email row */}
+      <div className="flex items-center justify-between text-sm group/row bg-secondary/40 hover:bg-secondary/70 border border-border/40 rounded-xl px-4 py-3.5 transition-colors">
+        <a
+          href={`mailto:${contact.email}?subject=${encodeURIComponent(contact.subject)}`}
+          className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors flex-1"
+        >
+          <Mail className="w-4 h-4 text-primary shrink-0" />
+          <span className="truncate max-w-[180px]">{contact.email}</span>
+        </a>
+        <button
+          onClick={() => handleCopy(contact.email, `${index}-email`)}
+          className="text-muted-foreground hover:text-foreground p-0.5 ml-2 shrink-0"
+          title="Copy Email"
+        >
+          {copiedValue === `${index}-email` ? (
+            <Check className="w-4 h-4 text-green-500" />
+          ) : (
+            <Copy className="w-3.5 h-3.5" />
+          )}
+        </button>
+      </div>
+
+      {/* Phone row */}
+      {contact.phone && (
+        <div className="flex items-center justify-between text-sm group/row bg-secondary/40 hover:bg-secondary/70 border border-border/40 rounded-xl px-4 py-3.5 transition-colors">
+          <a
+            href={`tel:${contact.phone}`}
+            className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors flex-1"
+          >
+            <PhoneCall className="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>{contact.phoneDisplay}</span>
+          </a>
+          <button
+            onClick={() => handleCopy(contact.phone, `${index}-phone`)}
+            className="text-muted-foreground hover:text-foreground p-0.5 ml-2 shrink-0"
+            title="Copy Phone"
+          >
+            {copiedValue === `${index}-phone` ? (
+              <Check className="w-4 h-4 text-green-500" />
+            ) : (
+              <Copy className="w-3.5 h-3.5" />
+            )}
+          </button>
+        </div>
+      )}
+
+      {/* Social grid */}
+      <div className="grid grid-cols-2 gap-3 pt-1">
+        <a
+          href={contact.linkedin}
+          target="_blank"
+          className="flex items-center justify-center gap-2 text-sm bg-secondary/40 hover:bg-secondary/70 border border-border/40 py-2.5 rounded-xl text-muted-foreground hover:text-primary transition-all duration-300"
+        >
+          <LinkedinIcon className="w-4 h-4" />
+          <span>LinkedIn</span>
+        </a>
+        <a
+          href={contact.github}
+          target="_blank"
+          className="flex items-center justify-center gap-2 text-sm bg-secondary/40 hover:bg-secondary/70 border border-border/40 py-2.5 rounded-xl text-muted-foreground hover:text-primary transition-all duration-300"
+        >
+          <GithubIcon className="w-4 h-4" />
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  );
+}
 
 export default function ContactPage() {
   const [copiedValue, setCopiedValue] = useState<string | null>(null);
@@ -62,6 +200,10 @@ export default function ContactPage() {
     setCopiedValue(id);
     setTimeout(() => setCopiedValue(null), 2000);
   };
+
+  // Saravanavel (horizontal) is index 0; others are vertical
+  const horizontalContact = teamContacts.find((c) => c.horizontal);
+  const verticalContacts = teamContacts.filter((c) => !c.horizontal);
 
   return (
     <div className="container mx-auto px-6 py-32 min-h-screen max-w-6xl relative">
@@ -82,7 +224,7 @@ export default function ContactPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight font-heading mb-6"
+          className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight font-heading mb-6"
         >
           Connect With Our{" "}
           <span className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent bg-[length:200%] animate-[gradientShift_4s_ease_infinite]">
@@ -93,91 +235,109 @@ export default function ContactPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed"
+          className="text-muted-foreground text-xl max-w-2xl mx-auto leading-relaxed"
         >
           Skip the generic contact form. Connect directly with the founder and engineers building UlockAI security infrastructure.
         </motion.p>
       </div>
 
-      {/* Interactive Contact Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10 mb-16">
-        {teamContacts.map((contact, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 + i * 0.15 }}
+      {/* ── Saravanavel: Horizontal Rectangle Card ── */}
+      {horizontalContact && (
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mb-8 relative z-10"
+        >
+          <FloatingCard
+            className="w-full p-8 group cursor-default border border-border/60 hover:border-primary/30 transition-all duration-350 bg-background/95 backdrop-blur-md shadow-sm"
+            tiltMax={4}
+            glow={false}
           >
-            <FloatingCard className="h-full p-8 flex flex-col group cursor-default border border-white/5 hover:border-primary/20 transition-all duration-350 bg-secondary/5" tiltMax={8} glow>
-              <div className={`absolute inset-0 bg-gradient-to-br ${contact.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl pointer-events-none`} />
-
-              <div className="relative z-10 flex-1">
-                <span className="text-xs font-mono text-accent uppercase tracking-wider block mb-2">{contact.role}</span>
-                <h3 className="text-2xl font-bold text-foreground mb-6 group-hover:text-primary transition-colors">{contact.name}</h3>
-
-                <div className="space-y-4 pt-4 border-t border-border/20">
-                  {/* Email row */}
-                  <div className="flex items-center justify-between text-sm group/row bg-secondary/40 hover:bg-secondary/70 border border-border/40 rounded-xl px-4 py-3.5 transition-colors">
-                    <a
-                      href={`mailto:${contact.email}?subject=${encodeURIComponent(contact.subject)}`}
-                      className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors flex-1"
-                    >
-                      <Mail className="w-4 h-4 text-primary" />
-                      <span className="truncate max-w-[150px]">{contact.email}</span>
-                    </a>
-                    <button
-                      onClick={() => handleCopy(contact.email, `${i}-email`)}
-                      className="text-muted-foreground hover:text-foreground p-0.5 ml-2"
-                      title="Copy Email"
-                    >
-                      {copiedValue === `${i}-email` ? <Check className="w-4 h-4 text-green-500" /> : <Copy className="w-3.5 h-3.5" />}
-                    </button>
-                  </div>
-
-                  {/* Phone row (if available) */}
-                  {contact.phone && (
-                    <div className="flex items-center justify-between text-sm group/row bg-secondary/40 hover:bg-secondary/70 border border-border/40 rounded-xl px-4 py-3.5 transition-colors">
-                      <a
-                        href={`tel:${contact.phone}`}
-                        className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors flex-1"
-                      >
-                        <PhoneCall className="w-4 h-4 text-emerald-400" />
-                        <span>{contact.phoneDisplay}</span>
-                      </a>
-                      <button
-                        onClick={() => handleCopy(contact.phone, `${i}-phone`)}
-                        className="text-muted-foreground hover:text-foreground p-0.5 ml-2"
-                        title="Copy Phone"
-                      >
-                        {copiedValue === `${i}-phone` ? <Check className="w-4 h-4 text-green-500" /> : <Copy className="w-3.5 h-3.5" />}
-                      </button>
-                    </div>
-                  )}
-
-                  {/* Social/Profiles grid */}
-                  <div className="grid grid-cols-2 gap-3 pt-2">
-                    <a
-                      href={contact.linkedin}
-                      target="_blank"
-                      className="flex items-center justify-center gap-2 text-sm bg-secondary/40 hover:bg-secondary/70 border border-border/40 py-2.5 rounded-xl text-muted-foreground hover:text-primary transition-all duration-300"
-                    >
-                      <LinkedinIcon className="w-4 h-4" />
-                      <span>LinkedIn</span>
-                    </a>
-                    <a
-                      href={contact.github}
-                      target="_blank"
-                      className="flex items-center justify-center gap-2 text-sm bg-secondary/40 hover:bg-secondary/70 border border-border/40 py-2.5 rounded-xl text-muted-foreground hover:text-primary transition-all duration-300"
-                    >
-                      <GithubIcon className="w-4 h-4" />
-                      <span>GitHub</span>
-                    </a>
-                  </div>
+            <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center gap-6 transform group-hover:scale-[1.02] transition-transform duration-500">
+              {/* Photo + identity */}
+              <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:min-w-[260px]">
+                <ContactAvatar
+                  initials={horizontalContact.initials}
+                  avatarColor={horizontalContact.avatarColor}
+                  size="lg"
+                />
+                <div className="text-center sm:text-left">
+                  <span className="text-xs font-mono text-accent uppercase tracking-wider block mb-1">
+                    {horizontalContact.role}
+                  </span>
+                  <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
+                    {horizontalContact.name}
+                  </h3>
+                  <span className="mt-1.5 inline-block px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-mono uppercase tracking-widest">
+                    Founder
+                  </span>
                 </div>
               </div>
-            </FloatingCard>
-          </motion.div>
-        ))}
+
+              {/* Divider */}
+              <div className="hidden sm:block w-px self-stretch bg-border/30 mx-2" />
+
+              {/* Contact info */}
+              <div className="flex-1 w-full">
+                <ContactInfoRows
+                  contact={horizontalContact}
+                  copiedValue={copiedValue}
+                  handleCopy={handleCopy}
+                  index={0}
+                />
+              </div>
+            </div>
+          </FloatingCard>
+        </motion.div>
+      )}
+
+      {/* ── Rudresh & Selvamathan: Vertical Cards ── */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10 mb-16">
+        {verticalContacts.map((contact, idx) => {
+          // Real index for copy IDs (1 and 2, since Saravanavel is 0)
+          const realIndex = idx + 1;
+          return (
+            <motion.div
+              key={realIndex}
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 + idx * 0.15 }}
+            >
+              <FloatingCard
+                className="h-full p-8 flex flex-col group cursor-default border border-border/60 hover:border-primary/30 transition-all duration-350 bg-background/95 backdrop-blur-md shadow-sm"
+                tiltMax={8}
+                glow={false}
+              >
+                <div className="relative z-10 flex-1 flex flex-col transform group-hover:scale-[1.02] transition-transform duration-500">
+                  {/* Photo + header */}
+                  <div className="flex items-center gap-4 mb-6">
+                    <ContactAvatar
+                      initials={contact.initials}
+                      avatarColor={contact.avatarColor}
+                      size="md"
+                    />
+                    <div>
+                      <span className="text-xs font-mono text-accent uppercase tracking-wider block mb-0.5">
+                        {contact.role}
+                      </span>
+                      <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+                        {contact.name}
+                      </h3>
+                    </div>
+                  </div>
+
+                  <ContactInfoRows
+                    contact={contact}
+                    copiedValue={copiedValue}
+                    handleCopy={handleCopy}
+                    index={realIndex}
+                  />
+                </div>
+              </FloatingCard>
+            </motion.div>
+          );
+        })}
       </div>
 
       {/* General inquiry card footer */}
@@ -199,7 +359,7 @@ export default function ContactPage() {
         <a
           href="https://github.com/ulockai"
           target="_blank"
-          className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white bg-primary rounded-xl hover:bg-primary/90 transition-all shrink-0 shadow-lg shadow-primary/25 hover:shadow-primary/40 flex items-center gap-2"
+          className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white bg-primary rounded-xl hover:bg-primary/90 transition-all shrink-0 shadow-lg shadow-primary/25 hover:shadow-primary/40 gap-2"
         >
           Explore Github Org
         </a>

@@ -3,10 +3,13 @@ import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { LenisProvider } from "@/components/lenis-provider";
-import { CustomCursor } from "@/components/custom-cursor";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import Chatbot from "@/components/chatbot";
+import { LoadingScreen } from "@/components/loading-screen";
+import { NetworkBg } from "@/components/network-bg";
+import { MouseLight } from "@/components/mouse-light";
+import { ScrollProgress } from "@/components/scroll-progress";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -33,14 +36,10 @@ export const metadata: Metadata = {
     "AI Agent Security",
     "ULockAI",
     "AI SDK",
-    "Web Development",
-    "LinkedIn Branding",
-    "Resume Building",
   ],
   openGraph: {
     title: "ULockAI | Your AI's First Line of Defense",
-    description:
-      "Lightweight AI Security SDK — protect your LLMs and AI Agents in minutes.",
+    description: "Lightweight AI Security SDK — protect your LLMs and AI Agents in minutes.",
     url: "https://ulockai.github.io/ulockai",
     siteName: "ULockAI",
     type: "website",
@@ -48,8 +47,12 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "ULockAI | Your AI's First Line of Defense",
-    description:
-      "Lightweight AI Security SDK — protect your LLMs and AI Agents in minutes.",
+    description: "Lightweight AI Security SDK — protect your LLMs and AI Agents in minutes.",
+  },
+  icons: {
+    icon: "/small-logo.png",
+    shortcut: "/small-logo.png",
+    apple: "/small-logo.png",
   },
 };
 
@@ -65,12 +68,14 @@ export default function RootLayout({
           attribute="class"
           defaultTheme="dark"
           enableSystem
-          disableTransitionOnChange
         >
+          <LoadingScreen />
+          <NetworkBg />
+          <MouseLight />
+          <ScrollProgress />
           <LenisProvider>
-            <CustomCursor />
             <Navbar />
-            <main className="min-h-screen pt-20">{children}</main>
+            <main className="min-h-screen pt-24 relative z-10">{children}</main>
             <Footer />
             <Chatbot />
           </LenisProvider>
