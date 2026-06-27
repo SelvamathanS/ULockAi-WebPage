@@ -32,7 +32,7 @@ const teamContacts = [
     initials: "SE",
     avatarColor: "from-blue-500 to-indigo-600",
     horizontal: true,
-    photo: "/team/saravanavel.jpg",
+    photo: "/team/Saravanavel_E1.jpeg",
   },
   {
     name: "Rudresh MR",
@@ -47,7 +47,7 @@ const teamContacts = [
     initials: "RM",
     avatarColor: "from-emerald-500 to-teal-600",
     horizontal: false,
-    photo: "/team/rudresh.jpg",
+    photo: "/team/Rudresh.jpeg",
   },
   {
     name: "Selvamathan S",
@@ -62,7 +62,7 @@ const teamContacts = [
     initials: "SS",
     avatarColor: "from-purple-500 to-indigo-600",
     horizontal: false,
-    photo: "/team/selvamathan.jpg",
+    photo: "/team/Selvamathan.png",
   },
 ];
 

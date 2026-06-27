@@ -28,7 +28,7 @@ const team = [
     linkedin: "https://www.linkedin.com/in/saravanavel-e",
     initials: "SE",
     avatarColor: "from-blue-500 to-indigo-600",
-    photo: "/team/saravanavel.jpg",
+    photo: "/team/Saravanavel_E1.jpeg",
   },
   {
     name: "Rudresh MR",
@@ -42,7 +42,7 @@ const team = [
     linkedin: "https://www.linkedin.com/in/rudresh-m-r-842022298/",
     initials: "RM",
     avatarColor: "from-emerald-500 to-teal-600",
-    photo: "/team/rudresh.jpg",
+    photo: "/team/Rudresh.jpeg",
   },
   {
     name: "Selvamathan S",
@@ -56,7 +56,7 @@ const team = [
     linkedin: "https://www.linkedin.com/in/selvamathans",
     initials: "SS",
     avatarColor: "from-purple-500 to-indigo-600",
-    photo: "/team/selvamathan.jpg",
+    photo: "/team/Selvamathan.png",
   },
 ];
 

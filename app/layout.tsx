@@ -7,7 +7,7 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import Chatbot from "@/components/chatbot";
 import { LoadingScreen } from "@/components/loading-screen";
-import { NetworkBg } from "@/components/network-bg";
+import { SimplexBg } from "@/components/simplex-bg";
 import { MouseLight } from "@/components/mouse-light";
 import { ScrollProgress } from "@/components/scroll-progress";
 
@@ -70,7 +70,7 @@ export default function RootLayout({
           enableSystem
         >
           <LoadingScreen />
-          <NetworkBg />
+          <SimplexBg />
           <MouseLight />
           <ScrollProgress />
           <LenisProvider>
